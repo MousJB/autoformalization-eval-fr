@@ -19,7 +19,7 @@ Failed samples get one class from the compiler output: `syntax_error`, `unknown_
 
 ## Problems
 
-`problems/problems.json` holds 30 problems (14 easy, 13 medium, 1 hard, plus topics: parity, divisibility, induction, inequalities, analysis...). Each has a reference Lean statement and a hand-written proof. `Reference/All.lean` is generated from it, and the CI builds that file, so every reference statement is known to compile and be provable.
+`problems/problems.json` holds 30 problems (19 easy, 10 medium, 1 hard; topics include parity, divisibility, induction, inequalities and analysis). Each has a reference Lean statement and a hand-written proof. `Reference/All.lean` is generated from it, and the CI builds that file, so every reference statement is known to compile and be provable.
 
 ## Run it
 
