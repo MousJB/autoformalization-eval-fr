@@ -1,0 +1,15 @@
+[project]
+name = "afeval"
+version = "0.1.0"
+description = "Evaluate LLMs on translating French high-school maths statements into Lean 4 and proving them"
+requires-python = ">=3.10"
+dependencies = ["requests"]
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[tool.setuptools]
+packages = ["afeval"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
