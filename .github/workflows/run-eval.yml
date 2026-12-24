@@ -1,0 +1,42 @@
+name: Run evaluation
+
+on:
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Key in models.json"
+        default: "deepseek"
+      samples:
+        description: "Samples per problem"
+        default: "4"
+
+permissions:
+  contents: write
+
+jobs:
+  evaluate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: leanprover/lean-action@v1
+        with:
+          build: false   # only need Mathlib's compiled files
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -e .
+      - name: Run
+        env:
+          OPENROUTER_API_KEY: ${{ secrets.OPENROUTER_API_KEY }}
+          MISTRAL_API_KEY: ${{ secrets.MISTRAL_API_KEY }}
+        run: python -m afeval.run --model "${{ inputs.model }}" --project . -n "${{ inputs.samples }}" --workers 3
+      - name: Report and commit results
+        run: |
+          python -m afeval.report
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add results
+          git commit -m "Results: ${{ inputs.model }}, ${{ inputs.samples }} samples per problem" || true
+          git pull --rebase
+          git push
